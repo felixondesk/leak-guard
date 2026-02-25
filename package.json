@@ -1,0 +1,87 @@
+{
+  "name": "leak-guard",
+  "displayName": "Leak Guard",
+  "description": "Scan files and workspaces for leaked API keys and secrets.",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "keywords": [
+    "security",
+    "secrets",
+    "api-key",
+    "leak",
+    "scanner",
+    "redaction",
+    "vscode-extension"
+  ],
+  "activationEvents": [
+    "onCommand:leakGuard.scanCurrentFile",
+    "onCommand:leakGuard.scanWorkspace",
+    "onCommand:leakGuard.scanFolder",
+    "onCommand:leakGuard.redactCurrentFileFindings"
+  ],
+  "main": "./out/extension.js",
+  "icon": "assets/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "leakGuard.scanCurrentFile",
+        "title": "Leak Guard: Scan Current File"
+      },
+      {
+        "command": "leakGuard.scanWorkspace",
+        "title": "Leak Guard: Scan Entire Workspace"
+      },
+      {
+        "command": "leakGuard.scanFolder",
+        "title": "Leak Guard: Scan Folder"
+      },
+      {
+        "command": "leakGuard.redactCurrentFileFindings",
+        "title": "Leak Guard: Redact Findings in Current File"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "leakGuard.scanCurrentFile",
+          "group": "navigation@100"
+        },
+        {
+          "command": "leakGuard.redactCurrentFileFindings",
+          "group": "navigation@101"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "leakGuard.scanFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@100"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "powershell -Command \"if (Test-Path out) { Remove-Item -Recurse -Force out }\"",
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepublishOnly": "npm run build",
+    "package": "npx @vscode/vsce package",
+    "publish:patch": "npx @vscode/vsce publish patch",
+    "publish:minor": "npx @vscode/vsce publish minor",
+    "publish:major": "npx @vscode/vsce publish major"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.5",
+    "@vscode/vsce": "^3.2.2"
+  }
+}
